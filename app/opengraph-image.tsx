@@ -9,7 +9,38 @@ const ink = '#22252a';
 const inkMuted = '#5d626b';
 const rule = '#d9dce1';
 
-export default function Image() {
+/**
+ * Satori (next/og) uses only the fonts it is given, so load Archivo in regular and extra-bold.
+ * A non-browser user agent makes Google Fonts return TTF, which Satori can read (it cannot read woff2).
+ */
+async function loadArchivo(): Promise<{ regular: ArrayBuffer; bold: ArrayBuffer } | null> {
+  try {
+    const css = await fetch(
+      'https://fonts.googleapis.com/css2?family=Archivo:wght@400;800&display=swap',
+      { headers: { 'User-Agent': 'Mozilla/5.0 (compatible; og-image)' } }
+    ).then((response) => response.text());
+    const blocks = css.split('@font-face').slice(1);
+    const urlForWeight = (weight: string): string | undefined =>
+      blocks
+        .find((block) => block.includes(`font-weight: ${weight}`))
+        ?.match(/src: url\(([^)]+)\) format\('(?:truetype|opentype)'\)/)?.[1];
+    const regularUrl = urlForWeight('400');
+    const boldUrl = urlForWeight('800');
+    if (!regularUrl || !boldUrl) return null;
+    const [regular, bold] = await Promise.all([
+      fetch(regularUrl).then((response) => response.arrayBuffer()),
+      fetch(boldUrl).then((response) => response.arrayBuffer()),
+    ]);
+    return { regular, bold };
+  } catch {
+    return null;
+  }
+}
+
+export default async function Image() {
+  const archivo = await loadArchivo();
+  const family = archivo ? 'Archivo' : 'system-ui, sans-serif';
+
   return new ImageResponse(
     (
       <div
@@ -22,21 +53,38 @@ export default function Image() {
           padding: '72px 80px',
           background: '#ffffff',
           color: ink,
-          fontFamily: 'system-ui, -apple-system, sans-serif',
+          fontFamily: family,
         }}
       >
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', borderBottom: `3px solid ${ink}`, paddingBottom: '18px' }}>
-          <span style={{ fontSize: '30px', fontWeight: 800, letterSpacing: '-0.01em' }}>Derek Ensign</span>
+        <div
+          style={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'flex-end',
+            borderBottom: `3px solid ${ink}`,
+            paddingBottom: '18px',
+          }}
+        >
+          <span style={{ fontSize: '30px', fontWeight: 800 }}>Derek Ensign</span>
           <span style={{ fontSize: '22px', color: inkMuted }}>derekensign.com</span>
         </div>
-        <h1 style={{ fontSize: '104px', fontWeight: 800, lineHeight: 0.98, letterSpacing: '-0.02em', margin: 0 }}>
-          Built with you,<br />not just for you.
-        </h1>
+        <div style={{ display: 'flex', flexDirection: 'column', fontSize: '104px', fontWeight: 800, lineHeight: 1, letterSpacing: '-0.02em' }}>
+          <div>Built with you,</div>
+          <div>not just for you.</div>
+        </div>
         <div style={{ display: 'flex', borderTop: `1px solid ${rule}`, paddingTop: '18px', fontSize: '24px', color: inkMuted }}>
           Full-stack developer in Austin, Texas. Web apps, dashboards and AI tools.
         </div>
       </div>
     ),
-    { ...size }
+    {
+      ...size,
+      fonts: archivo
+        ? [
+            { name: 'Archivo', data: archivo.regular, weight: 400, style: 'normal' },
+            { name: 'Archivo', data: archivo.bold, weight: 800, style: 'normal' },
+          ]
+        : undefined,
+    }
   );
 }
