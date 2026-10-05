@@ -1,9 +1,13 @@
 import { ImageResponse } from 'next/og';
 
 export const runtime = 'edge';
-export const alt = 'Derek Ensign — Full-Stack Web Developer';
+export const alt = 'Derek Ensign. Built with you, not just for you.';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
+
+const ink = '#22252a';
+const inkMuted = '#5d626b';
+const rule = '#d9dce1';
 
 export default function Image() {
   return new ImageResponse(
@@ -14,59 +18,23 @@ export default function Image() {
           height: '100%',
           display: 'flex',
           flexDirection: 'column',
-          justifyContent: 'center',
-          padding: '80px',
-          background: 'linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%)',
-          fontFamily: 'system-ui, sans-serif',
+          justifyContent: 'space-between',
+          padding: '72px 80px',
+          background: '#ffffff',
+          color: ink,
+          fontFamily: 'system-ui, -apple-system, sans-serif',
         }}
       >
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: '16px',
-            marginBottom: '32px',
-          }}
-        >
-          <div
-            style={{
-              width: '48px',
-              height: '48px',
-              borderRadius: '12px',
-              background: '#A4D825',
-            }}
-          />
-          <span style={{ color: '#888', fontSize: '24px' }}>derekensign.com</span>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', borderBottom: `3px solid ${ink}`, paddingBottom: '18px' }}>
+          <span style={{ fontSize: '30px', fontWeight: 800, letterSpacing: '-0.01em' }}>Derek Ensign</span>
+          <span style={{ fontSize: '22px', color: inkMuted }}>derekensign.com</span>
         </div>
-        <h1
-          style={{
-            fontSize: '64px',
-            fontWeight: 700,
-            color: '#ededed',
-            lineHeight: 1.2,
-            margin: 0,
-          }}
-        >
-          Derek Ensign
+        <h1 style={{ fontSize: '104px', fontWeight: 800, lineHeight: 0.98, letterSpacing: '-0.02em', margin: 0 }}>
+          Built with you,<br />not just for you.
         </h1>
-        <p
-          style={{
-            fontSize: '32px',
-            color: '#A4D825',
-            margin: '16px 0 0 0',
-          }}
-        >
-          Full-Stack Web Developer
-        </p>
-        <p
-          style={{
-            fontSize: '24px',
-            color: '#888',
-            margin: '16px 0 0 0',
-          }}
-        >
-          Custom web apps, dashboards, and AI-powered tools. Austin, TX.
-        </p>
+        <div style={{ display: 'flex', borderTop: `1px solid ${rule}`, paddingTop: '18px', fontSize: '24px', color: inkMuted }}>
+          Full-stack developer in Austin, Texas. Web apps, dashboards and AI tools.
+        </div>
       </div>
     ),
     { ...size }

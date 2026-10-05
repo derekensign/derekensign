@@ -1,0 +1,118 @@
+/* Variant A, "Briefing": paper, ink, rules. Archivo for display, Source Serif 4 for reading. */
+.da {
+  --paper: #ffffff;
+  --ink: #22252a;
+  --ink-2: #5d626b;
+  --ink-3: #8a8f98;
+  --rule: #d9dce1;
+  --rule-soft: #eceef1;
+  --wash: #f4f5f7;
+  --danger: #b91c1c;
+  color-scheme: light;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-source-serif), Georgia, serif;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.55;
+}
+/* Dark: same system on dark paper. Follows the OS unless the visitor picked a theme. */
+html[data-theme="dark"] .da {
+  --paper: #16181d;
+  --ink: #e8e9ec;
+  --ink-2: #a8adb7;
+  --ink-3: #7c828d;
+  --rule: #2e323a;
+  --rule-soft: #23262c;
+  --wash: #1e2127;
+  --danger: #f87171;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) .da {
+    --paper: #16181d;
+    --ink: #e8e9ec;
+    --ink-2: #a8adb7;
+    --ink-3: #7c828d;
+    --rule: #2e323a;
+    --rule-soft: #23262c;
+    --wash: #1e2127;
+    --danger: #f87171;
+    color-scheme: dark;
+  }
+}
+.da-seg {
+  display: inline-flex;
+  border: 1px solid var(--ink);
+  height: 28px;
+  margin-bottom: 14px;
+}
+.da-seg button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  color: var(--ink);
+  background: transparent;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+.da-seg button + button { border-left: 1px solid var(--ink); }
+.da-seg button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.da-display {
+  font-family: var(--font-archivo), system-ui, sans-serif;
+  font-stretch: 110%;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  line-height: 0.95;
+}
+.da-sans {
+  font-family: var(--font-archivo), system-ui, sans-serif;
+  font-stretch: 104%;
+}
+.da-tab {
+  position: relative;
+  padding: 18px 0;
+}
+.da-tab::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 3px;
+  background: transparent;
+  transition: background-color 150ms ease;
+}
+.da-tab:hover::after,
+.da-tab:focus-visible::after {
+  background: var(--ink);
+}
+.da-input {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--ink-3);
+  padding: 10px 0;
+  color: var(--ink);
+  font: inherit;
+  font-size: 17px;
+  outline: none;
+  border-radius: 0;
+  transition: border-color 150ms ease;
+}
+.da-input::placeholder { color: var(--ink-3); }
+.da-input:focus { border-bottom-color: var(--ink); border-bottom-width: 2px; margin-bottom: -1px; }
+.da a:focus-visible, .da button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.da-frame {
+  border: 1px solid var(--rule);
+  background: var(--wash);
+  overflow: hidden;
+  transition: border-color 150ms ease;
+}
+.da-card:hover .da-frame,
+.da-card:focus-visible .da-frame { border-color: var(--ink); }
+@media (prefers-reduced-motion: reduce) {
+  .da * { transition: none !important; }
+}

@@ -1,32 +1,32 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
 export const metadata: Metadata = {
-  title: "Derek Ensign | Full-Stack Web Developer",
-  description: "I build custom web apps, dashboards, and data tools. Based in Austin, TX.",
+  metadataBase: new URL("https://derekensign.com"),
+  title: "Derek Ensign | Full-Stack Developer, Austin",
+  description:
+    "Built with you, not just for you. Web apps, dashboards and AI tools made with the people who will use them. Derek Ensign, full-stack developer in Austin, Texas.",
   openGraph: {
-    title: "Derek Ensign | Full-Stack Web Developer",
-    description: "I build custom web apps, dashboards, and data tools. Based in Austin, TX.",
+    title: "Derek Ensign | Full-Stack Developer, Austin",
+    description:
+      "Built with you, not just for you. Web apps, dashboards and AI tools made with the people who will use them.",
     type: "website",
     url: "https://derekensign.com",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Derek Ensign | Full-Stack Web Developer",
-    description: "I build custom web apps, dashboards, and data tools. Based in Austin, TX.",
+    title: "Derek Ensign | Full-Stack Developer, Austin",
+    description:
+      "Built with you, not just for you. Web apps, dashboards and AI tools made with the people who will use them.",
   },
 };
+
+/**
+ * Applies a saved theme choice before first paint so a dark-mode visitor never sees a white flash.
+ * With nothing saved, site.css follows the OS preference.
+ */
+const applySavedTheme =
+  "(function(){try{var t=localStorage.getItem('da-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t)}}catch(e){}})();";
 
 export default function RootLayout({
   children,
@@ -34,11 +34,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col font-sans">{children}</body>
+    <html lang="en" className="h-full antialiased" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: applySavedTheme }} />
+      </head>
+      <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );
 }
