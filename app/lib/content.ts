@@ -40,13 +40,14 @@ export const projects: Project[] = [
     image: '/work/verde-run-in.jpg',
   },
   {
-    slug: 'copa-tejas',
-    name: 'Copa Tejas',
-    url: 'https://copa-tejas.vercel.app',
-    domain: 'copa-tejas.vercel.app',
-    summary: 'Live table for the Texas rivalry cup between Austin FC, FC Dallas and Houston Dynamo.',
-    stack: ['React', 'Lambda', 'DynamoDB'],
-    image: '/work/copa-tejas.jpg',
+    slug: 'golden-bota',
+    name: 'Golden Bota',
+    url: 'https://golden-bota.vercel.app',
+    domain: 'golden-bota.vercel.app',
+    summary:
+      'MLS fantasy where only goals count. Private leagues, a snake draft, a live transfer window and a table that moves with every real goal.',
+    stack: ['Next.js', 'AWS Lambda', 'DynamoDB', 'Cognito'],
+    image: '/work/golden-bota.jpg',
   },
   {
     slug: 'texas-race-tracker',
