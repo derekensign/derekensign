@@ -24,7 +24,7 @@ const sourceSerif = Source_Serif_4({
 
 
 const figures = [
-  { value: '5', label: 'products live right now' },
+  { value: '6', label: 'products live right now' },
   { value: 'Austin, TX', label: 'where I work from' },
   { value: '1 day', label: 'to hear back from me' },
 ];
@@ -86,14 +86,15 @@ export default function Home() {
               href={project.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="da-card group block"
+              className={`da-card group block ${project.featured ? 'md:col-span-2' : ''}`}
             >
-              <div className="da-frame relative aspect-[16/10]">
+              {/* The featured card is wider, so it uses a shorter frame to keep it from towering. */}
+              <div className={`da-frame relative aspect-[16/10] ${project.featured ? 'md:aspect-[2/1]' : ''}`}>
                 <Image
                   src={project.image}
                   alt={`${project.name} screenshot`}
                   fill
-                  sizes="(max-width: 768px) 100vw, 560px"
+                  sizes={project.featured ? '(max-width: 768px) 100vw, 1152px' : '(max-width: 768px) 100vw, 560px'}
                   className="object-cover object-top"
                   priority={project.featured}
                 />
@@ -139,6 +140,11 @@ export default function Home() {
             </p>
             <ul className="da-sans mt-8 space-y-2 text-[15px]">
               <li>
+                <a href={`mailto:${links.email}`} className="underline underline-offset-4 decoration-[var(--rule)] hover:decoration-[var(--ink)]">
+                  {links.email}
+                </a>
+              </li>
+              <li>
                 <a href={links.linkedin} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 decoration-[var(--rule)] hover:decoration-[var(--ink)]">
                   LinkedIn
                 </a>
@@ -173,7 +179,8 @@ export default function Home() {
             {formState === 'error' && (
               <p className="da-sans text-[14px] text-[var(--danger)] flex items-center gap-1.5">
                 <AlertCircle className="h-4 w-4" />
-                The message didn&apos;t go through. Try again, or reach me on LinkedIn.
+                The message didn&apos;t go through. Try again, or email me at{' '}
+                <a href={`mailto:${links.email}`} className="underline underline-offset-4">{links.email}</a>.
               </p>
             )}
           </form>

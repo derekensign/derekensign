@@ -20,6 +20,17 @@ export interface Service {
 
 export const projects: Project[] = [
   {
+    slug: 'txlege-tracker',
+    name: 'TxLege Tracker',
+    url: 'https://txlegetracker.com',
+    domain: 'txlegetracker.com',
+    summary:
+      'Follow any Texas bill from filing to law: where it stands, what it would change, and when you can still tell lawmakers what you think. Every fact links back to the Legislature’s own records.',
+    stack: ['Next.js', 'AWS CDK', 'DynamoDB', 'Vercel'],
+    image: '/work/txlege-tracker.jpg',
+    featured: true,
+  },
+  {
     slug: 'verde-manager',
     name: 'Verde Manager',
     url: 'https://verdemanager.com',
@@ -28,7 +39,6 @@ export const projects: Project[] = [
       'Roster, salary cap and allocation money for Austin FC, with an assistant that knows the MLS rulebook.',
     stack: ['Next.js', 'TypeScript', 'Claude'],
     image: '/verde-manager-screenshot.jpg',
-    featured: true,
   },
   {
     slug: 'verde-run-in',
@@ -100,6 +110,7 @@ export const services: Service[] = [
 ];
 
 export const links = {
+  email: 'd@derekensign.com',
   github: 'https://github.com/derekensign',
   linkedin: 'https://linkedin.com/in/derekensign',
 };
