@@ -109,6 +109,21 @@ export const services: Service[] = [
   },
 ];
 
+export const localOffer = {
+  title: 'Modern websites for Austin businesses',
+  intro:
+    'Your website should make it easy to find you, trust you and get in touch. I’ll modernize your homepage for a flat $200.',
+  details:
+    'I’ll finish within five business days once I have what I need. We can talk on Zoom or meet in person, and you’ll know exactly what’s included before I start. Need more than a homepage? I’ll quote the full site.',
+  cta: 'Modernize my site',
+  benefits: [
+    { title: 'Look current', description: 'A clean design built around your brand.' },
+    { title: 'Work better on phones', description: 'Customers quickly find what they need.' },
+    { title: 'Be easier to find', description: 'Pages that tell search engines what you do and where.' },
+    { title: 'Make contact simple', description: 'A clear way to call, book or ask for a quote.' },
+  ],
+};
+
 export const links = {
   email: 'd@derekensign.com',
   github: 'https://github.com/derekensign',
