@@ -103,9 +103,9 @@ export const services: Service[] = [
 export const localOffer = {
   title: 'Modern websites for Austin businesses',
   intro:
-    'Your website should make it easy to find you, trust you and get in touch. I’ll modernize your homepage for a flat $200.',
+    'Your website should make it easy to find you, trust you and get in touch. I’ll modernize your homepage for a flat $200, and I can share prototype ideas before you commit to paying anything.',
   details:
-    'I’ll finish within five business days once I have what I need. We can talk on Zoom or meet in person, and you’ll know exactly what’s included before I start. Need more than a homepage? I’ll quote the full site.',
+    'I’ll finish within five business days once I have what I need. We can talk on Zoom or in person, whichever you prefer, and you’ll know exactly what’s included before I start. Need more than a homepage? I’ll quote the full site.',
   cta: 'Modernize my site',
   benefits: [
     { title: 'Look current', description: 'A clean design built around your brand.' },
