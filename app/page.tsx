@@ -4,7 +4,7 @@ import Image from 'next/image';
 import { Archivo, Source_Serif_4 } from 'next/font/google';
 import { AlertCircle, ArrowUpRight } from 'lucide-react';
 import './site.css';
-import { links, projects, services } from './lib/content';
+import { links, localOffer, projects, services } from './lib/content';
 import { useContactForm } from './lib/useContactForm';
 import { ThemeToggle } from './components/ThemeToggle';
 
@@ -24,7 +24,7 @@ const sourceSerif = Source_Serif_4({
 
 
 const figures = [
-  { value: '6', label: 'products live right now' },
+  { value: '5', label: 'products live right now' },
   { value: 'Austin, TX', label: 'where I work from' },
   { value: '1 day', label: 'to hear back from me' },
 ];
@@ -127,6 +127,27 @@ export default function Home() {
             </div>
           ))}
         </div>
+      </section>
+
+      {/* Local businesses: the flat-price homepage offer. Outreach links here directly (#local-business). */}
+      <section id="local-business" className="max-w-6xl mx-auto px-6 py-16 w-full scroll-mt-28 sm:scroll-mt-16">
+        <h2 className="da-sans text-[28px] font-bold leading-tight pb-3 border-b border-[var(--ink)]">{localOffer.title}</h2>
+        <p className="mt-8 max-w-[62ch] text-[21px] leading-[1.5]">{localOffer.intro}</p>
+        <div className="mt-8 grid grid-cols-1 md:grid-cols-4 border-y border-[var(--rule)]">
+          {localOffer.benefits.map((benefit, index) => (
+            <div
+              key={benefit.title}
+              className={`py-7 ${index > 0 ? 'md:pl-6 md:border-l border-[var(--rule)] border-t md:border-t-0' : ''} md:pr-6`}
+            >
+              <h3 className="da-sans text-[20px] font-semibold leading-tight">{benefit.title}</h3>
+              <p className="mt-3 text-[16px] text-[var(--ink-2)]">{benefit.description}</p>
+            </div>
+          ))}
+        </div>
+        <p className="mt-8 max-w-[62ch] text-[17px] text-[var(--ink-2)]">{localOffer.details}</p>
+        <a href="#contact" className="da-sans mt-8 inline-block bg-[var(--ink)] text-[var(--paper)] font-semibold text-[15px] px-6 py-3">
+          {localOffer.cta}
+        </a>
       </section>
 
       {/* Contact: serif invitation on the left, underline-only form on the right */}
