@@ -24,7 +24,7 @@ const sourceSerif = Source_Serif_4({
 
 
 const figures = [
-  { value: '6', label: 'products live right now' },
+  { value: '5', label: 'products live right now' },
   { value: 'Austin, TX', label: 'where I work from' },
   { value: '1 day', label: 'to hear back from me' },
 ];

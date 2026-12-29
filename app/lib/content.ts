@@ -68,15 +68,6 @@ export const projects: Project[] = [
     stack: ['Static site', 'Lambda'],
     image: '/work/texas-race-tracker.jpg',
   },
-  {
-    slug: 'studydeck',
-    name: 'StudyDeck',
-    url: 'https://studydeck-brown.vercel.app',
-    domain: 'studydeck-brown.vercel.app',
-    summary: 'Flashcards and study sets with sharing, practice modes and paid plans.',
-    stack: ['Next.js', 'Neon', 'Vercel'],
-    image: '/work/studydeck.jpg',
-  },
 ];
 
 export const services: Service[] = [
